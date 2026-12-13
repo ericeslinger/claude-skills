@@ -1,6 +1,6 @@
 ---
 name: revise-conventions
-description: Propose a change to Eric's house-style repo (ericeslinger/claude-skills) by pull request. Use when Eric states a new general working preference, reverses an existing one, or when a documented convention is contradicted by how the code actually works.
+description: Propose a change to Eric's house-style repo (ericeslinger/claude-skills) by pull request. Use when Eric states a new general working preference, reverses an existing one, when a documented convention is contradicted by how the code actually works, or when a fix or practice found in one repo (a merge rule, a review-agent blind spot, a cloud-session workaround) would apply to the others — instead of copying it between repos.
 ---
 
 # Revise the house style
@@ -39,6 +39,11 @@ Any of:
 - A new project establishes a pattern worth generalizing — but only
   after it has survived somewhere real. One repo doing something once is
   not a convention.
+- You are about to fix something in one repo's `CLAUDE.md`, review
+  agent or session hook that its siblings share: a reviewer blind spot,
+  a cloud-container workaround, a sharper merge rule. Fix it here
+  instead. Hand-copying between repos is how seven review agents came
+  to disagree.
 
 **Do not** file a PR for: a repo-specific rule (that belongs in that
 repo's `CLAUDE.md`), a preference you inferred rather than heard, or a
@@ -72,9 +77,13 @@ reject something, not just when you accept.
 
 ## How to do it
 
-1. Read the target reference file. Prefer **editing an existing entry**
-   over adding a new one; this repo gets less useful as it gets longer,
-   because everything here competes for context in every session.
+1. Pick the file by when it must load. `PRACTICES.md` is in every
+   session from the first turn and is capped at 9,000 bytes: only how
+   work ships and rules that hold whatever the stack. The reviewer's
+   brief is `agents/pr-review.md`. Everything else is a reference file,
+   loaded on demand. Prefer **editing an existing entry** over adding a
+   new one; this repo gets less useful as it gets longer, because
+   everything here competes for context in every session.
 2. Write it as Principle + Practice. If a practice is being replaced,
    replace the Practice and keep the Principle — that is the whole point
    of the split.
@@ -84,6 +93,8 @@ reject something, not just when you accept.
    what it replaces, and one line on how it passes the pressure test.
    Quote Eric's own words where you have them.
 5. Do not merge. Say in chat that the PR is open and what it says.
+   Nothing reaches the other repos until Eric merges: sessions fetch
+   `PRACTICES.md` from `main`. No version bump is needed.
 
 If Eric asked for the change directly in the current session, opening
 the PR is the expected follow-through, not something to ask permission

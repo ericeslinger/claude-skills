@@ -88,6 +88,22 @@ These were considered and cut. Do not re-add them.
   clock is a database value, so a naked `new Date()` is not merely hard
   to test, it is *wrong*.
 
+## Rejected ways of keeping repos in sync (2026-12-13)
+
+How the shared practices reach a session was chosen against these. Do
+not switch to one without new evidence.
+
+| Candidate | Why it was cut |
+| --- | --- |
+| Rely on the repo-enabled plugin alone | A cloud session does not add marketplaces from a repo's `extraKnownMarketplaces`, so the plugin was never loaded there; the README claimed otherwise for four months. Checked in a live cloud session. |
+| Deliver PRACTICES.md from a hook inside the plugin | Same gap, and it would double up with the per-repo fetch wherever the plugin does load. One delivery path. |
+| `@import` the shared file from each repo's `CLAUDE.md` | Imports take local paths only; there is no URL import, and a plugin's cache path is not a documented target. |
+| Vendor a copy into each repo (submodule, sync script, sync workflow) | A copy is the problem being solved, and the repos have no CI minutes to run a sync. |
+| Share the toolchain setup hook as a script fetched and run at session start | Fetching prose into context is one thing; piping a public repo's `main` into a shell in seven private repos on every session is another. This repo stays documentation-only. The hook's steps and scars are written down in `cloud-sessions.md`; the script stays per repo. |
+| A table of every project and its merge profile, kept here | Repo-specific, so it belongs in the repos. The shapes (fork, native target) are here; each repo's `CLAUDE.md` says which it is. Gradebook is named because the fork rule is the one a repo must not be able to loosen. |
+| Hold schema changes and migrations for Eric before merge | Was the rule (2026-10-05). Three repos retired it independently; replaced by the reviewer's `For Eric to read:` line repeated at the merge. |
+| Let Claude merge PRs in this repo | Not asked for, and `main` here is the instruction source for every other repo. The human merge is the control. |
+
 ## Entries whose value is scar tissue
 
 The strongest content in the repo. Each records a real failure:

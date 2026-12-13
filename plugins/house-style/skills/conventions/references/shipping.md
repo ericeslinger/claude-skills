@@ -10,49 +10,25 @@ hard it is to undo.
 | Before you | Run |
 | --- | --- |
 | commit | `npm run gate` |
-| push / open a PR | `npm run e2e` |
+| push to your own branch | nothing more: the gate was green at the commit |
+| open or merge a PR | `npm run e2e` |
 | deploy functions | `scripts/deploy-functions.sh --dry-run` |
+
+Pushing no longer waits for e2e (2026-12-13, generalized from
+goblin-mode, where Eric agreed it 2026-11-16 after a container restart
+lost a finished, unpushed change). A repo with more than one target
+maps paths to gates in its `CLAUDE.md`; rows add up.
 
 Do not commit on a red gate and do not describe an unrun gate as
 passing. If a suite is failing for a reason unrelated to your change,
 say which suite and why, and let Eric decide.
 
-## Git
+## Git, PRs, review and merging
 
-**Principle.** Shipping is gated by checks, not by who clicks. A code
-change that passes every gate and an independent review is cheap to
-revert, so the assistant carries it all the way to `main`. A change to
-the shape of stored data is not cheap to revert, so that one waits for
-Eric.
-
-**Practice** (2026-10-05, reverses "do not open pull requests unless
-explicitly asked; Eric opens the PR"):
-
-- Work on a feature branch, push to `origin`, and **open the PR
-  yourself**. The body states which gates ran, their results, and the
-  head sha they ran on.
-- Spawn the repo's PR review agent (a subagent in `.claude/agents/`, as
-  in goblin and overstory) on the PR. Answer every finding: fix and
-  push, or reply why not. After any push, re-run both gates and ask the
-  same agent to re-review.
-- **Merge** (merge commit) when all hold: the latest review approves;
-  `npm run gate` and `npm run e2e` are green on the exact head; `main`
-  has not moved since; and the change contains **no schema change or
-  data migration**. A schema change is any change to the shape of
-  persisted data: the zod schemas for stored documents, the database
-  rules, SQL migrations. Those PRs stay open for Eric, with a comment
-  saying why.
-- **After merging, delete the merged branch**, on `origin` and locally.
-  Only branches whose PR has merged; never a branch with unmerged
-  commits, and never someone else's.
-- Where a repo is a fork with an `upstream`, **never** push to
-  `upstream`, any ref, any form. Gradebook states this explicitly; treat
-  it as the pattern wherever an upstream exists.
-- A repo's own `CLAUDE.md` may harden these rules. It never loosens
-  them.
-- Commit messages: what changed and why, referencing backlog ids where
-  they exist. No model identifiers or tooling banners in commits, PR
-  bodies, or code comments.
+Not here. The loop (branch, gate, PR, review agent, merge, clean up),
+the fork rule and the stop-and-ask list are in
+[PRACTICES.md](../../../PRACTICES.md), which every session loads at
+start. It is the only copy; do not restate it in a repo.
 
 ## Firebase CLI
 
