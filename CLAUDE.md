@@ -71,8 +71,8 @@ Claude opens PRs here and Eric merges them.
 - **Repo-specific rules do not belong here.** They go in that repo's
   `CLAUDE.md`. This repo holds what generalizes across projects.
 - **Do not assert a practice you have not verified.** Every claim here
-  was checked against overstory (once hubbub-club), gradebook, goblin,
-  goblin-mode or narrated_night_sky. If you are
+  was checked against overstory (once hubbub-club), gradebook, armature,
+  mossgoblin or strange-seas. If you are
   generalizing from one repo, say so in the entry.
 - Keep `skills/conventions/SKILL.md` short — it is an index, and it
   loads whenever the skill triggers. Detail belongs in `references/`,

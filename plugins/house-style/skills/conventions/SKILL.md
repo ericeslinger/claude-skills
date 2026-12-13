@@ -9,7 +9,7 @@ when_to_use: Starting work in a repo owned by ericeslinger; adding a callable/en
 The durable version of "look at repo X for an example of how I like to
 work." Reference implementations: overstory (Overstory Social, once
 `hubbub-club`), `ericeslinger/gradebook` (stubgrub),
-`ericeslinger/goblin` (Armature), `ericeslinger/goblin-mode`
+`ericeslinger/armature` (Armature), `ericeslinger/mossgoblin`
 (Mossgoblin).
 
 Read this page, then load only the reference file the task needs. Each

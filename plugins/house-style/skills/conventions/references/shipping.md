@@ -15,7 +15,7 @@ hard it is to undo.
 | deploy functions | `scripts/deploy-functions.sh --dry-run` |
 
 Pushing no longer waits for e2e (2026-12-13, generalized from
-goblin-mode, where Eric agreed it 2026-11-16 after a container restart
+mossgoblin, where Eric agreed it 2026-11-16 after a container restart
 lost a finished, unpushed change). A repo with more than one target
 maps paths to gates in its `CLAUDE.md`; rows add up.
 

@@ -1,6 +1,6 @@
 # Cloud sessions (Claude Code on the web)
 
-Checked against goblin and goblin-mode, which hit each of these
+Checked against armature and mossgoblin, which hit each of these
 independently and then copied fixes back and forth by hand. This file
 replaces the copying. Everything here is Practice, dated 2026-12; the
 container changes under us, so correct this file when it does.
