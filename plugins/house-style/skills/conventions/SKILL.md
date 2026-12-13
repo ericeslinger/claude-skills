@@ -7,9 +7,10 @@ when_to_use: Starting work in a repo owned by ericeslinger; adding a callable/en
 # House style
 
 The durable version of "look at repo X for an example of how I like to
-work." Reference implementations: `ericeslinger/hubbub-club` (Overstory
-Social), `ericeslinger/gradebook` (stubgrub), `ericeslinger/goblin`
-(Armature).
+work." Reference implementations: overstory (Overstory Social, once
+`hubbub-club`), `ericeslinger/gradebook` (stubgrub),
+`ericeslinger/goblin` (Armature), `ericeslinger/goblin-mode`
+(Mossgoblin).
 
 Read this page, then load only the reference file the task needs. Each
 reference separates **Principle** (durable — survives a stack change)
@@ -25,9 +26,17 @@ better technique arrives, change the Practice and keep the Principle.
 | Building UI | [references/frontend.md](references/frontend.md) |
 | Writing DESIGN/backlog/decision docs, or reading in | [references/documentation.md](references/documentation.md) |
 | Committing, pushing, deploying | [references/shipping.md](references/shipping.md) |
+| Working in Claude Code on the web, or a gate fails only there | [references/cloud-sessions.md](references/cloud-sessions.md) |
 
-The project's own `CLAUDE.md` outranks this file. This is the default;
-the repo is the specific.
+**How work ships** (PR, review agent, merge) and the working rules that
+hold whatever the stack are in [PRACTICES.md](../../PRACTICES.md). A
+session in one of Eric's repos has it in context from the start; if
+this one does not, read it now.
+
+This is the default; the repo is the specific. A repo's `CLAUDE.md`
+outranks these files only where it names the rule it changes, dated,
+under "Where this repo differs from house style". A restated rule is a
+stale copy, not an override.
 
 ## The short version
 
@@ -49,25 +58,19 @@ the repo is the specific.
 4. **Two test layers, two gates.** Colocated unit specs for every
    non-trivial file — `npm run gate` must be green **to commit**.
    Playwright journeys over the real emulated stack — `npm run e2e`
-   must be green **to push or open a PR**.
+   must be green **to open or merge a PR**.
 5. **Documents are the design of record.** Decisions get written down
    with a date and are not re-litigated; the backlog carries stable
    ids. Read the docs before proposing architecture.
 
-## Working rules that apply everywhere
+## Working rules for this stack
 
-- **Don't invent a third way.** If a repo already has a pattern for the
-  thing you are adding (a handler, a spec, a journey, a script), copy
-  the nearest existing example rather than introducing a new shape.
-- **A test that does not run is not a test.** Wire every new suite into
-  `npm run gate` (or `e2e`) in the same change that creates it.
+The stack-independent ones are in PRACTICES.md.
+
 - **Ambient inputs enter as parameters.** Clock, randomness, and
   network reach domain logic through arguments at named seams, never a
   naked `new Date()` or `Math.random()` mid-handler. This is what makes
   the unit layer possible without a database.
-- **Say what is actually true.** If a check was skipped, the suite is
-  red, or a claim is unverified, say so plainly. Never report a gate as
-  passing that you did not run.
 - **Prose in repo docs is hard-wrapped at ~75 columns.** Match the file
   you are editing. Cosmetic, but the diffs stay readable.
 
@@ -76,5 +79,6 @@ the repo is the specific.
 This repo is editable. If Eric states a new general preference, or a
 practice in these files is contradicted by how the code actually works,
 update it — see the `revise-conventions` skill (`/house-style:revise-conventions`).
-Do not silently work around a stale convention; fix it here so the next
-session inherits the correction.
+The same goes for a fix found in one repo that its siblings need. Do not
+silently work around a stale convention, and do not hand-copy a fix
+between repos; fix it here so every session inherits it.

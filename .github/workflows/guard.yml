@@ -40,6 +40,17 @@ jobs:
           fi
           echo "✓ every tracked file is documentation or a manifest"
 
+      - name: PRACTICES.md fits in a SessionStart hook
+        run: |
+          # Every project session loads this file through a hook whose
+          # output is cut off at 10,000 characters.
+          size=$(wc -c < plugins/house-style/PRACTICES.md)
+          if [ "$size" -gt 9000 ]; then
+            echo "::error::PRACTICES.md is $size bytes; the cap is 9000. Move detail to a reference file."
+            exit 1
+          fi
+          echo "✓ PRACTICES.md is $size bytes"
+
       - name: No credential-shaped strings
         run: |
           # This workflow necessarily contains the patterns themselves.

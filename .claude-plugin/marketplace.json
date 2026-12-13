@@ -12,8 +12,7 @@
     {
       "name": "house-style",
       "source": "house-style",
-      "description": "Conventions for Angular + Firebase monorepos: shared zod contract, generated Firestore rules, the unit/e2e gate ladder, and the documentation practice.",
-      "version": "1.1.0",
+      "description": "How Eric's projects ship (PR, review agent, merge) and the conventions for Angular + Firebase monorepos: shared zod contract, generated Firestore rules, the unit/e2e gate ladder, and the documentation practice.",
       "category": "workflow",
       "tags": ["angular", "firebase", "zod", "testing", "monorepo"],
       "author": {
