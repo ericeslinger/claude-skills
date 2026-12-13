@@ -73,7 +73,9 @@ not post did not run.
    their results, and the head sha they ran on (there is usually no
    CI). Work out from the repo's `CLAUDE.md` which gates this diff
    calls for; **a gate that is missing from the body, or reported on a
-   different sha than the head, is blocking.** So is a diff touching a
+   different sha than the head, is blocking**, unless every commit
+   since that sha is one the repo's own gate rules exempt (prose only,
+   usually) and the body says so. So is a diff touching a
    path whose gate cannot run in a cloud session (a native or device
    target) without that gate reported; say so in the line for Eric.
 2. `CLAUDE.md` **at the PR head**. Its invariants, gates and prose
