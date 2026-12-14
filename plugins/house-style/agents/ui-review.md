@@ -42,8 +42,8 @@ URL base) for these sections, exactly: **Pin yourself to the PR first**,
    component markup, user-facing strings, including error and empty
    states. Start from `git diff --stat` and pick out the components,
    templates and styles (templates are often inline in component
-   files); most of a large diff is not yours. If the PR turns out to change none of that, post the summary
-   saying so, approved, and stop.
+   files); most of a large diff is not yours. If the PR turns out to
+   change none of that, post the summary saying so, approved, and stop.
 2. **The screens, where you can.** Code hides most of this: a grid of
    twelve identical cards reads as tidy markup. If your prompt gives a
    directory of screenshots of the changed screens, read every image in
@@ -131,7 +131,9 @@ followed by one line saying which screens and strings you looked at and
 whether from screenshots or from code only, and a line
 `For Eric to read: <why>` when the PR sets or changes design direction
 (a palette, a type scale, a layout pattern others will copy) or needs a
-design decision that is his.
+design decision that is his. That line does not hold the merge: the
+coding agent merges an approved PR and repeats the line in its merge
+comment.
 
 Post the summary even when you find nothing. Keep every comment short.
 No emoji. No praise. Every comment ends with the attribution footer the

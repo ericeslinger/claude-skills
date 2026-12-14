@@ -60,7 +60,8 @@ strange-seas followed.)
 5. **Merge** (merge commit) when all hold on the current head: every
    reviewer's latest summary says approved; every comment has an
    answer; the gates are green on that exact head, run after the last
-   push; `main` has not moved since. If `main` moved, merge it in and return to 4.
+   push; `main` has not moved since. If `main` moved, merge it in and
+   return to 4.
 6. **At the merge, comment on the PR** in plain words: what changed and
    what is worth reading afterwards. Always repeat a reviewer's
    `For Eric to read:` line when there is one.
