@@ -48,16 +48,22 @@ strange-seas followed.)
    the brief at `agents/pr-review.md` (URL below) verbatim. Wait for its
    summary comment. A reviewer that died silently looks exactly like a
    clean review: if no summary arrives, the review did not run.
+   **If the PR changes what a person sees** (templates, styles,
+   components, user-facing strings), also spawn `house-style:ui-review`
+   (brief: `agents/ui-review.md`), giving it a directory of screenshots
+   of the changed screens when you can take them. It judges against
+   `ui-design.md`; read that before building UI, not after.
 4. **Answer every comment** in the thread: fix and push, or say why
    not. Blocking findings are fixed or argued down, never deferred.
-   After any push, re-run the gates and ask the *same* agent to
-   re-review; its latest summary is the one that counts.
-5. **Merge** (merge commit) when all hold on the current head: the
-   latest summary says approved; every comment has an answer; the gates
-   are green on that exact head, run after the last push; `main` has
-   not moved since. If `main` moved, merge it in and return to 4.
+   After any push, re-run the gates and ask the *same* agents to
+   re-review; each one's latest summary is the one that counts.
+5. **Merge** (merge commit) when all hold on the current head: every
+   reviewer's latest summary says approved; every comment has an
+   answer; the gates are green on that exact head, run after the last
+   push; `main` has not moved since. If `main` moved, merge it in and
+   return to 4.
 6. **At the merge, comment on the PR** in plain words: what changed and
-   what is worth reading afterwards. Always repeat the reviewer's
+   what is worth reading afterwards. Always repeat a reviewer's
    `For Eric to read:` line when there is one.
 7. **Delete the merged branch** on origin and locally and start the
    next change fresh from `main`. Never stack work on merged history;
@@ -120,7 +126,8 @@ If the `house-style` skills are not listed in this session, the plugin
 is not installed; fetch what the task needs from
 `https://raw.githubusercontent.com/ericeslinger/claude-skills/main/plugins/house-style/`:
 
-- `agents/pr-review.md`: the reviewer's brief.
+- `agents/pr-review.md`, `agents/ui-review.md`: the reviewers' briefs.
+- `skills/conventions/references/ui-design.md`: the UI rules.
 - `skills/conventions/SKILL.md`: index of the stack conventions, and
   `skills/conventions/references/cloud-sessions.md` for what bites in
   Claude Code on the web.
