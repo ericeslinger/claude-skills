@@ -40,7 +40,9 @@ URL base) for these sections, exactly: **Pin yourself to the PR first**,
 
 1. **The diff, restricted to what a person sees**: templates, styles,
    component markup, user-facing strings, including error and empty
-   states. If the PR turns out to change none of that, post the summary
+   states. Start from `git diff --stat` and pick out the components,
+   templates and styles (templates are often inline in component
+   files); most of a large diff is not yours. If the PR turns out to change none of that, post the summary
    saying so, approved, and stop.
 2. **The screens, where you can.** Code hides most of this: a grid of
    twelve identical cards reads as tidy markup. If your prompt gives a
@@ -91,6 +93,13 @@ encode nothing; containers where spacing would do; an icon without a
 job; hierarchy that leaves the primary thing no bigger than the rest.
 Promote one of these to blocking only when it is new in this PR and
 repeated across the screen, and say why.
+
+Copy about the system's state is leakage when the person cannot act
+on it and did not need it ("processed in the queue"). It is not when
+it explains something they are affected by, in their terms ("read
+only until the list has loaded"); at most suggest plainer words.
+A dense working screen is not a smell: many controls on a row are
+fine when each has a job and the primary one is evident.
 
 If you cannot tell from what you have (no screenshot, a style whose
 effect depends on data), say so plainly or drop it. A wrong finding

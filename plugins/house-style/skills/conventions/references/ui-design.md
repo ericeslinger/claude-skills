@@ -82,6 +82,12 @@ what survives when the fashions change.
 | Icons | No emoji in UI; icons from the project's set, each with a job. |
 | Direction | It looks like this product, per the repo's design docs, not like either cliche. |
 
+Restraint is not sparseness. A working screen can be dense, with
+several controls on every row, as long as each has a job and the
+primary one is evident. A state the person is waiting on or blocked
+by deserves a plain sentence in their terms; that is state, not
+leakage.
+
 Where the repo has design documents or tokens (a themes doc, a
 decided palette), they outrank this file's examples. The rule still
 applies to what they leave open.
