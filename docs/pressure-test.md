@@ -104,6 +104,21 @@ not switch to one without new evidence.
 | Hold schema changes and migrations for Eric before merge | Was the rule (2026-10-05). Three repos retired it independently; replaced by the reviewer's `For Eric to read:` line repeated at the merge. |
 | Let Claude merge PRs in this repo | Not asked for, and `main` here is the instruction source for every other repo. The human merge is the control. |
 
+## UI design rules (2026-12-14)
+
+`ui-design.md` came from an outside guide Eric asked to adopt, not from
+the repos. It passes the test on its own terms: every smell in it is
+something a session demonstrably does by default, and each can be
+pointed at in a template. What was rejected on the way in:
+
+| Candidate | Why it was cut |
+| --- | --- |
+| Fold the UI checks into `pr-review` | That reviewer reports only what it can prove fails. Judgement about what an element communicates would dilute it, and it reads diffs, where most of these smells are invisible. Hence a second agent with its own verdict line. |
+| Import the guide verbatim | It explains at length why models do this; a session needs the rule and the recognisable shapes. Restated at about a third the length, with a link. |
+| Drop the "tasteful over-correction" smell as too subjective | Without it a list of banned looks just selects the next most average look. It is also why the reviewer is forbidden to prescribe an aesthetic. |
+| Name fonts, hex values and icon sets to use | Repo-specific, and it would become the new monoculture. The repo's own design docs and tokens outrank the file. |
+| Have the UI reviewer start the app to take screenshots | Collides with a running e2e stack on a shared container. The coding agent, which has just run e2e, supplies them; without them the reviewer says it judged from code only. |
+
 ## Entries whose value is scar tissue
 
 The strongest content in the repo. Each records a real failure:

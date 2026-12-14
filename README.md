@@ -27,6 +27,7 @@ One plugin, `house-style`:
 | --- | --- |
 | [`PRACTICES.md`](plugins/house-style/PRACTICES.md) | How work ships in every project: the PR, review agent, merge loop; when to stop and ask; the fork rule; the working rules that hold whatever the stack. **Every session loads it at start**, fetched from `main`. The one copy. |
 | `house-style:pr-review` (agent) | The review agent every project spawns on its PRs. What is specific to a repo is that repo's `.claude/review-checklist.md`. |
+| `house-style:ui-review` (agent) | A second reviewer for PRs that change what a person sees. Judges against `ui-design.md`: every element shows state, hierarchy or the next action, and the eight "AI smells" are the usual ways that fails. |
 | `/house-style:conventions` | The stack conventions. A short index plus reference files read on demand. |
 | `/house-style:adopt` | Brings a repo onto the shared practices, or audits one that drifted. |
 | `/house-style:new-project` | Scaffolds a new Angular + Firebase monorepo to the standard. |
@@ -36,8 +37,8 @@ The conventions cover: the Angular + Firebase stack and the Firestore vs
 Postgres decision rule; monorepo layout with a shared zod contract;
 choosing per collection between function-mediated and direct client
 writes; the unit-spec/e2e gate ladder; frontend and accessibility
-rules; the documentation practice; shipping; and what bites in cloud
-sessions.
+rules; UI design (the motivated-element rule); the documentation
+practice; shipping; and what bites in cloud sessions.
 
 Reference implementations: overstory (Overstory Social, once
 hubbub-club), [gradebook](https://github.com/ericeslinger/gradebook)
@@ -147,6 +148,7 @@ plugins/house-style/
   .claude-plugin/plugin.json
   PRACTICES.md                      loaded by every session; capped
   agents/pr-review.md               the shared review agent
+  agents/ui-review.md               the UI reviewer, for PRs that touch UI
   skills/conventions/SKILL.md       index — always short
           references/*.md           loaded on demand
   skills/adopt/SKILL.md

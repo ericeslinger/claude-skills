@@ -24,6 +24,7 @@ better technique arrives, change the Practice and keep the Principle.
 | Writing schemas, validation, security rules, authz | [references/data-contracts.md](references/data-contracts.md) |
 | Writing tests, or deciding whether something needs one | [references/testing.md](references/testing.md) |
 | Building UI | [references/frontend.md](references/frontend.md) |
+| Designing or changing anything a person sees, or writing UI copy | [references/ui-design.md](references/ui-design.md) |
 | Writing DESIGN/backlog/decision docs, or reading in | [references/documentation.md](references/documentation.md) |
 | Committing, pushing, deploying | [references/shipping.md](references/shipping.md) |
 | Working in Claude Code on the web, or a gate fails only there | [references/cloud-sessions.md](references/cloud-sessions.md) |

@@ -1,5 +1,9 @@
 # Frontend
 
+How it is built is here. What it should look and read like is
+[ui-design.md](ui-design.md): read that too before adding or changing
+a screen, a component's markup or any user-facing string.
+
 ## Angular, current-idiom
 
 **Principle.** Use the framework the way its current version wants to be
