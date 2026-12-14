@@ -31,8 +31,8 @@ that wrote it; Eric reads afterwards, not beforehand.
 **Practice** (Eric, 2026-12-13: "a pr is drafted and reviewed by a
 review agent, if e2e and gate pass and the PR agent approves, merge
 main". Retires the 2026-10-05 rule that held schema changes and
-migrations for him; goblin-mode dropped it 2026-11-21, goblin and
-narrated_night_sky followed.)
+migrations for him; mossgoblin dropped it 2026-11-21, armature and
+strange-seas followed.)
 
 1. **Branch and gate.** Work on a branch cut from `main`. The gates for
    what the diff touches are green before each commit. The repo's
@@ -68,7 +68,7 @@ The reviewer is a second reader, not a substitute for the gates.
 ### Stop and ask, with the reason
 
 - **A gate that cannot run where the session is** (generalized from
-  narrated_night_sky). A repo with a native or device target, such as an
+  strange-seas). A repo with a native or device target, such as an
   Android app or a Playdate build, has gates that need an emulator, a
   simulator or hardware. Its `CLAUDE.md` maps paths to gates. A PR
   touching a path whose gate cannot run here stays open, saying which

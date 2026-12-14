@@ -41,8 +41,8 @@ sessions.
 
 Reference implementations: overstory (Overstory Social, once
 hubbub-club), [gradebook](https://github.com/ericeslinger/gradebook)
-(stubgrub), [goblin](https://github.com/ericeslinger/goblin) (Armature),
-[goblin-mode](https://github.com/ericeslinger/goblin-mode) (Mossgoblin).
+(stubgrub), [armature](https://github.com/ericeslinger/armature) (Armature),
+[mossgoblin](https://github.com/ericeslinger/mossgoblin) (Mossgoblin).
 
 ## How it stays in sync
 

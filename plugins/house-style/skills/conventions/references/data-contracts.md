@@ -112,7 +112,7 @@ Allow **direct client writes** only when *all* of these hold:
   optimistic behavior — drafts, local-first editing, per-user
   preferences, presence.
 
-Trusted-editor content editing is the honest middle case: goblin lets
+Trusted-editor content editing is the honest middle case: armature lets
 signed-in editors write module content directly under a `canEdit` flag,
 because the invariant really is "this person may edit this document" and
 the editing UX wants immediacy. Grading cells and materialized reports
