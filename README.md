@@ -33,12 +33,13 @@ One plugin, `house-style`:
 | `/house-style:new-project` | Scaffolds a new Angular + Firebase monorepo to the standard. |
 | `/house-style:revise-conventions` | Opens a PR against this repo when Eric's opinions change, or when one project learns something the others need. |
 
-The conventions cover: the Angular + Firebase stack and the Firestore vs
-Postgres decision rule; monorepo layout with a shared zod contract;
-choosing per collection between function-mediated and direct client
-writes; the unit-spec/e2e gate ladder; frontend and accessibility
-rules; UI design (the motivated-element rule); the documentation
-practice; shipping; and what bites in cloud sessions.
+The conventions cover: the Angular + Firebase stack behind a Cloudflare
+Worker, and the Firestore vs Postgres decision rule; monorepo layout
+with a shared zod contract; choosing per collection between
+function-mediated and direct client writes; the unit-spec/e2e gate
+ladder; frontend and accessibility rules; UI design (the
+motivated-element rule); the documentation practice; shipping; and what
+bites in cloud sessions.
 
 Reference implementations: overstory (Overstory Social, once
 hubbub-club), [gradebook](https://github.com/ericeslinger/gradebook)

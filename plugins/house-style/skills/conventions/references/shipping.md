@@ -13,6 +13,7 @@ hard it is to undo.
 | push to your own branch | nothing more: the gate was green at the commit |
 | open or merge a PR | `npm run e2e` |
 | deploy functions | `scripts/deploy-functions.sh --dry-run` |
+| deploy the Worker | `wrangler deploy --dry-run` |
 
 Pushing no longer waits for e2e (2026-12-13, generalized from
 mossgoblin, where Eric agreed it 2026-11-16 after a container restart
@@ -40,6 +41,13 @@ per CI runner.
 pinned in the root devDependencies. Never a standalone or globally
 installed `firebase` binary. This is stated in more than one repo's
 CLAUDE.md because it has bitten more than once.
+
+## Deploying
+
+In the default shape a merge to `main` deploys:
+`.github/workflows/deploy.yml` runs `scripts/deploy.sh` (rules,
+functions, then the Worker). Where there is no CI it is the repo's only
+workflow. Nothing deploys from a pull request.
 
 ## Deploying functions
 

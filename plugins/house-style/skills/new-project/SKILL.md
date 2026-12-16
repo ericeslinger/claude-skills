@@ -1,6 +1,6 @@
 ---
 name: new-project
-description: Scaffold a new Angular + Firebase monorepo to Eric's house style — workspace packages, the shared zod contract, generated Firestore rules, the gate ladder, CI, and the docs set. Use when starting a new repo or bringing an existing one up to the standard.
+description: Scaffold a new Angular + Firebase monorepo to Eric's house style — workspace packages, the shared zod contract, generated Firestore rules, the gate ladder, the Cloudflare Worker in front, the deploy workflow, and the docs set. Use when starting a new repo or bringing an existing one up to the standard.
 argument-hint: [project-name]
 ---
 
@@ -23,18 +23,19 @@ wrong is a rewrite; write the reasoning down so it is not re-argued.
 ## 1. Workspace skeleton
 
 ```
-package.json          # private, workspaces: ["packages/*"], no deps but firebase-tools + prettier
+package.json          # private, workspaces: ["packages/*"], no deps but firebase-tools, wrangler, prettier
 packages/schema/      # zod contract; depends on nothing in-repo
 packages/frontend/    # ng new here — angular.json lives in the package
 packages/backend/     # Cloud Functions, TypeScript ESM, Node 22
 packages/e2e/         # Playwright
-scripts/              # dev-local.sh, e2e.sh, deploy-functions.sh
-firebase.json         # dev stack
+infra/worker/         # Cloudflare Worker: static assets + routes to functions
+scripts/              # dev-local.sh, e2e.sh, deploy-functions.sh, deploy.sh
+firebase.json         # dev stack — no hosting block
 firebase.e2e.json     # e2e stack — separate ports, separate database
 ```
 
-Root scripts, named the same in every project so muscle memory and CI
-transfer: `build`, `test`, `gate`, `dev`, `e2e`, plus `seed:dev`.
+Root scripts, named the same in every project so muscle memory
+transfers: `build`, `test`, `gate`, `dev`, `e2e`, plus `seed:dev`.
 
 ## 2. The contract package first
 
@@ -98,14 +99,33 @@ One Playwright journey for the first real flow, with `personas.ts` and
 `fixtures.ts`, plus the axe a11y journey. Queried by role and accessible
 name.
 
-## 8. CI
+## 8. The Worker and the deploy
 
-One workflow on `pull_request`: checkout, Node (matching the functions
-runtime), Java (the Firestore emulator is a JVM), cache the emulator
-jars, `npm ci`, `npm run gate`, rules suites, install the Playwright
-browser, `npm run e2e`. Upload traces and video on failure. Gate the job
-on the canonical repository so forks stay quiet. Set a timeout and
-`concurrency` with `cancel-in-progress`.
+The Worker is the host (`conventions/references/stack.md`, Hosting).
+Copy mossgoblin's shape: `infra/worker/wrangler.toml` serving the
+frontend's browser build as assets, `run_worker_first` listing the
+server routes, `src/routes.json` mapping each route to a function, and
+`src/index.ts` forwarding to `FUNCTIONS_ORIGIN`, with a spec. Add its
+typecheck, its specs and `wrangler deploy --dry-run` to `npm run gate`.
+The e2e stack serves the built app from a small static server that
+reads the same `routes.json` and forwards to the functions emulator,
+so journeys go through the routes production uses.
+
+`scripts/deploy.sh` deploys everything from environment variables:
+rules, then functions through `deploy-functions.sh`, then
+`npx wrangler deploy --domain … --var …`. It names no deployment in
+the repo.
+
+One workflow, `.github/workflows/deploy.yml`, on push to `main` and
+`workflow_dispatch`: Node, `npm ci`, the Google credential from a
+secret, `bash scripts/deploy.sh`, under a `concurrency` group that
+does not cancel a deploy in progress. It skips with a notice until the
+deploy settings exist, so a fresh repo or a fork stays green.
+
+**No workflow on `pull_request`.** There is no CI (mossgoblin since
+2026-10-05, armature since 2026-10-04: there are not enough Actions
+minutes for it). The gates run locally and the PR body records them,
+as PRACTICES.md says.
 
 ## 9. Docs
 
