@@ -123,8 +123,8 @@ does not cancel a deploy in progress. It skips with a notice until the
 deploy settings exist, so a fresh repo or a fork stays green.
 
 **No workflow on `pull_request`.** There is no CI (mossgoblin since
-2026-10-05, armature since 2026-10-04: there are not enough Actions
-minutes for it). The gates run locally and the PR body records them,
+2026-10-05, where there are not enough Actions minutes for it; armature
+since 2026-10-04). The gates run locally and the PR body records them,
 as PRACTICES.md says.
 
 ## 9. Docs

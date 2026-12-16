@@ -21,9 +21,9 @@ rather than implying you did.
 
 There is usually no CI (PRACTICES.md): both gates run locally, on the
 commit the PR will show, and the PR body records which ran, their
-results and the sha. A repo that keeps CI (overstory) runs the same
-commands there as a confirmation; it never replaces running them
-first.
+results and the sha. Overstory is the exception: it keeps CI, and
+there CI is the bar for e2e (a required check), while the gate is
+still run locally before every commit. Its own `CLAUDE.md` says which.
 
 ## Unit layer: colocated, per file, no free rides
 

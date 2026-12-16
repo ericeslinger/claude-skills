@@ -39,7 +39,10 @@ workaround.
 **Practice (Eric, 2026-12-16: the Cloudflare-over-Firebase-Hosting
 preference is permanent).** Retires Firebase Hosting as the default
 (2026-08). Mossgoblin (`infra/worker`) and overstory
-(`infra/worker-ssr`) are the worked examples. This sets the default for
+(`infra/worker-ssr`) both run this way; the bullets below are
+mossgoblin's shape unless they name overstory, which differs in
+committing its deployment values to `wrangler.toml` and in serving
+every request through its SSR Worker. This sets the default for
 a new project and for any repo that changes its hosting; it does not
 by itself move a repo still on Firebase Hosting (armature, gradebook,
 the strange-seas console).
@@ -62,7 +65,7 @@ the strange-seas console).
 - **Routes the Worker answers itself** (a proxy, a short link, a key
   service) are modules beside it, each with its own spec. The Worker is
   code: its specs and its typecheck are in `npm run gate`, and so is
-  `wrangler deploy --dry-run`.
+  `npx wrangler deploy --dry-run`.
 - **Public pages.** One or a few public pages (a share page, an event
   page with Open Graph tags) are HTML rendered by one function at a
   Worker route (mossgoblin's `publicShare`). Full Angular SSR, built for
