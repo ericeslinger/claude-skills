@@ -41,7 +41,7 @@ These were considered and cut. Do not re-add them.
 | "Set up ESLint with recommended rules" | **None of the three repos has ESLint.** Asserting it would have been fabrication. `repo-layout.md` says so explicitly, because the absence is the surprising part. |
 | "Use environment variables for configuration" | Default, and the actual practice (committed emulator placeholders, real keys pasted at deploy) is repo-specific. |
 | "Keep functions small" | Unfalsifiable. The falsifiable neighbor — one handler per file, `index.ts` is wiring only — survived. |
-| "Use semantic HTML" | Subsumed by the a11y rules, which are falsifiable and enforced by axe in CI. |
+| "Use semantic HTML" | Subsumed by the a11y rules, which are falsifiable and enforced by the axe journey in `npm run e2e`. |
 | "Document your architecture decisions" | Too generic to change behavior. Replaced by the concrete practice: stable backlog ids, `DECIDED <date>; do not relitigate` markers, status describing what the code does today. |
 
 ## Survived, but narrowly — and why
@@ -51,7 +51,7 @@ These were considered and cut. Do not re-add them.
   non-default form: zod as the *single* source of truth shared by every
   boundary, enforced at the callable wrapper, and — for collections the
   client writes directly — **generated** into the Firestore rules with a
-  `--check` drift gate in CI.
+  `--check` drift gate in `npm run gate`.
 
   _Revised 2026-08-17 (Eric)._ The first draft asserted the rules
   codegen unconditionally, which was wrong: in a design where every
@@ -103,6 +103,15 @@ not switch to one without new evidence.
 | A table of every project and its merge profile, kept here | Repo-specific, so it belongs in the repos. The shapes (fork, native target) are here; each repo's `CLAUDE.md` says which it is. Gradebook is named because the fork rule is the one a repo must not be able to loosen. |
 | Hold schema changes and migrations for Eric before merge | Was the rule (2026-10-05). Three repos retired it independently; replaced by the reviewer's `For Eric to read:` line repeated at the merge. |
 | Let Claude merge PRs in this repo | Not asked for, and `main` here is the instruction source for every other repo. The human merge is the control. |
+
+## Retired defaults
+
+A default that was replaced. Do not offer it as the default again
+without new evidence.
+
+| Former default | Why it was retired |
+| --- | --- |
+| Firebase Hosting as the default host | Was the default (2026-08). Retired 2026-12-16 by Eric: a Cloudflare Worker in front is permanent. Mossgoblin and overstory had already moved; a static host makes every short link, public page and same-origin route a workaround. Do not offer it as the default again. |
 
 ## UI design rules (2026-12-14)
 

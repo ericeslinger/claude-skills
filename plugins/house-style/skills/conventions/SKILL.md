@@ -19,7 +19,7 @@ better technique arrives, change the Practice and keep the Principle.
 
 | Load when | File |
 | --- | --- |
-| Deciding stack, storage, or "can Firestore model this?" | [references/stack.md](references/stack.md) |
+| Deciding stack, storage, hosting, or "can Firestore model this?" | [references/stack.md](references/stack.md) |
 | Adding packages, handlers, or moving code between layers | [references/repo-layout.md](references/repo-layout.md) |
 | Writing schemas, validation, security rules, authz | [references/data-contracts.md](references/data-contracts.md) |
 | Writing tests, or deciding whether something needs one | [references/testing.md](references/testing.md) |
@@ -42,7 +42,8 @@ stale copy, not an override.
 ## The short version
 
 1. **Angular + Firebase, TypeScript everywhere.** Angular (standalone,
-   signals, no zone.js), Firebase Hosting / Auth / Cloud Functions.
+   signals, no zone.js), Firebase Auth / Cloud Functions, served by a
+   Cloudflare Worker in front, not Firebase Hosting (2026-12-16).
    Firestore is the default store; Postgres only when the data model
    is genuinely relational. Not React, not Next, not Express-on-a-VM.
 2. **npm-workspaces monorepo**, frontend and backend as separate

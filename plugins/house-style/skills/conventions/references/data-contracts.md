@@ -226,4 +226,7 @@ deliberately step outside.
 emulator under a *dedicated project id* (so it never touches dev data on
 a shared emulator), with a persona per role — unauthenticated, each user
 type, each relationship to a resource — and asserts both `assertSucceeds`
-and `assertFails` for every collection. It runs in CI on every PR.
+and `assertFails` for every collection. It needs the emulator, so it
+runs before a PR opens with the other emulator suites: inside
+`npm run e2e` in mossgoblin and armature, as its own `test:rules`
+script in gradebook.

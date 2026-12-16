@@ -12,16 +12,18 @@ moment it gates.
 | Layer | Command | Gates |
 | --- | --- | --- |
 | Unit specs — no database, no emulator | `npm run gate` | **commit** |
-| Playwright journeys — the real emulated stack | `npm run e2e` | **push / PR** |
+| Playwright journeys — the real emulated stack | `npm run e2e` | **open or merge a PR** |
 
 `npm run gate` is the whole pre-commit bar in one command: builds, every
 unit suite, spec typechecks, codegen drift checks, and the deploy
 dry-run. If it is green you may commit; if you did not run it, say so
 rather than implying you did.
 
-CI re-runs both on every pull request, including the full journey suite
-against a booted emulator stack. The local gates exist so CI is a
-confirmation, not a discovery.
+There is usually no CI (PRACTICES.md): both gates run locally, on the
+commit the PR will show, and the PR body records which ran, their
+results and the sha. Overstory is the exception: it keeps CI, and
+there CI is the bar for e2e (a required check), while the gate is
+still run locally before every commit. Its own `CLAUDE.md` says which.
 
 ## Unit layer: colocated, per file, no free rides
 
@@ -93,7 +95,9 @@ belong in the unit layer, where they are cheaper and more precise.
   critical violations. Exclusions (for example `color-contrast` before
   the palette is settled) are explicit and commented with what unblocks
   them.
-- CI keeps traces and video on failure.
+- A failed journey leaves something to read: a trace and video on
+  failure, or, where the machine is short of memory, a rerun of that
+  journey with tracing turned on.
 
 ## The e2e script owns the whole stack
 

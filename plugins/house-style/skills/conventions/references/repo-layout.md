@@ -21,8 +21,8 @@ packages/
 
 Both `frontend` and `backend` depend on `schema`; nothing depends on
 `frontend` or `e2e`. The root `package.json` holds only workspace-wide
-scripts (`build`, `test`, `gate`, `dev`, `e2e`) and the pinned
-`firebase-tools`.
+scripts (`build`, `test`, `gate`, `dev`, `e2e`) and the pinned build
+tools (`firebase-tools`, `wrangler`).
 
 Extra packages are cheap and preferable to a junk drawer. Real examples:
 `rules-tests` (emulator allow/deny suites), `migrations` (the migration
